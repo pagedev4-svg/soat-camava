@@ -221,8 +221,8 @@ textarea.tpl{width:100%;border:0;background:var(--bg);border-radius:14px;padding
    Vacío = versión de prueba (los datos quedan solo en este dispositivo).
    Para la versión final se pegan aquí la Project URL y la anon key de Supabase. */
 window.CAMAVA_CONFIG = {
-  supabaseUrl: "",
-  supabaseKey: ""
+  supabaseUrl: "https://wmtvucjvpjudqrgndooq.supabase.co",
+  supabaseKey: "sb_publishable_tdFT8zptO_gK8gU6CE_p0A_t-pzgw2K"
 };
 </script>
 <script>
@@ -593,7 +593,7 @@ async function seed(){
 async function start(){S.ready=false;render();try{await refresh()}catch(err){if(!DEMO&&/JWT|auth|401|session/i.test(err.message||"")){S.login=true;render()}else{$("#app").innerHTML=`<p class="status">No se pudieron cargar los datos. Revisa tu conexión y recarga la página.</p>`}}}
 (async()=>{
   if(DEMO){DB=makeDemo();await start();return}
-  try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js")}catch(_){$("#app").innerHTML=`<p class="status">Sin conexión a internet. Recarga cuando tengas señal.</p>`;return}
+  try{await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js")}catch(_){$("#app").innerHTML=`<p class="status">Sin conexión a internet. Recarga cuando tengas señal.</p>`;return}
   DB=makeSupa();
   sb.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){S.recovery=true;S.mustChange=true;S.voluntary=false;S.login=false;render()}});
   const {data}=await sb.auth.getSession();if(S.recovery)return;
